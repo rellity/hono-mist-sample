@@ -1,0 +1,137 @@
+{
+  "ops": [
+    {
+      "collection": "posts",
+      "op": "createCollection",
+      "options": {
+        "capped": null,
+        "timeseries": null,
+        "validationAction": "error",
+        "validationLevel": "strict",
+        "validator": {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "authorId": {
+                "bsonType": "objectId"
+              },
+              "body": {
+                "bsonType": [
+                  "string",
+                  "null"
+                ]
+              },
+              "createdAt": {
+                "bsonType": "date"
+              },
+              "title": {
+                "bsonType": "string"
+              },
+              "views": {
+                "bsonType": "int"
+              }
+            },
+            "required": [
+              "_id",
+              "authorId",
+              "createdAt",
+              "title",
+              "views"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "collection": "posts",
+      "keys": {
+        "views": -1
+      },
+      "op": "createIndex",
+      "options": {
+        "name": "by_views"
+      }
+    },
+    {
+      "collection": "posts",
+      "keys": {
+        "authorId": 1
+      },
+      "op": "createIndex",
+      "options": {
+        "name": "authorId_1"
+      }
+    },
+    {
+      "collection": "users",
+      "op": "createCollection",
+      "options": {
+        "capped": null,
+        "timeseries": null,
+        "validationAction": "error",
+        "validationLevel": "strict",
+        "validator": {
+          "$jsonSchema": {
+            "bsonType": "object",
+            "properties": {
+              "_id": {
+                "bsonType": "objectId"
+              },
+              "createdAt": {
+                "bsonType": "date"
+              },
+              "email": {
+                "bsonType": "string"
+              },
+              "name": {
+                "bsonType": "string"
+              },
+              "profile": {
+                "bsonType": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "bio": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "location": {
+                    "bsonType": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "_id",
+              "createdAt",
+              "email",
+              "name"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "collection": "users",
+      "keys": {
+        "email": 1
+      },
+      "op": "createIndex",
+      "options": {
+        "name": "email_1",
+        "unique": true
+      }
+    }
+  ],
+  "tag": "0000_init",
+  "version": "1"
+}

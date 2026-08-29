@@ -1,0 +1,32 @@
+{
+  "name": "hono-mist-sample",
+  "private": true,
+  "version": "0.1.0",
+  "description": "hono rest api dogfooding mist, the drizzle-style mongodb orm",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12",
+    "bun": ">=1.3"
+  },
+  "scripts": {
+    "start:node": "tsx src/index.ts",
+    "start:bun": "bun src/index.ts",
+    "generate": "mist-kit generate",
+    "migrate": "mist-kit migrate",
+    "push": "mist-kit push",
+    "studio": "mist-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.0",
+    "hono": "^4.13.0",
+    "mist": "file:./vendor/mist-0.1.0.tgz",
+    "mongodb": "^7.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "mist-kit": "file:./vendor/mist-kit-0.1.0.tgz",
+    "tsx": "^4.19.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dialect": "mongodb",
+  "entries": [
+    {
+      "idx": 0,
+      "tag": "0000_init",
+      "version": "1",
+      "when": 1788020229338
+    }
+  ],
+  "version": "1"
+}

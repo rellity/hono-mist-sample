@@ -1,0 +1,5 @@
+# bun 1.3 needs the v8 stub patched before the mongodb driver loads; bun >= 1.4 ignores this harmlessly
+preload = ["mist/bun-preload"]
+
+[test]
+preload = ["mist/bun-preload"]
