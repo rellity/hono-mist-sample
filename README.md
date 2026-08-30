@@ -2,7 +2,7 @@
 
 a small rest api dogfooding [mist](https://github.com/rellity/mist) — the drizzle-style mongodb orm — with [hono](https://hono.dev).
 
-mist is not on npm yet, so both packages are vendored as tarballs in `vendor/` (built with `pnpm pack` from the mist monorepo).
+mist is not on npm yet, so both packages are vendored as directories in `vendor/` (bun does not link the cli bin of `file:` tarball dependencies, so folders it is). refresh them from a local mist checkout with `MIST_REPO=../mist node scripts/vendor.mjs`.
 
 ## setup
 
@@ -13,15 +13,17 @@ docker run -d --name mongo -p 27017:27017 mongo:8 --replSet rs0 --bind_ip_all
 docker exec mongo mongosh --quiet --eval 'rs.initiate()'
 ```
 
-then:
+then (bun, pnpm and npm all work):
 
 ```sh
-pnpm install
-pnpm migrate            # applies migrations/ to the db
-pnpm start:node         # or: pnpm start:bun
+bun install             # or: pnpm install / npm install
+bun run migrate         # applies migrations/ to the db
+bun run start:bun       # or: pnpm start:node
 ```
 
 `MONGODB_URL` overrides the default `mongodb://127.0.0.1:27017/hono_mist?directConnection=true`.
+
+troubleshooting: after pulling a `vendor/` refresh, delete `node_modules` (and `bun.lock` if you use bun) and reinstall.
 
 ## routes
 

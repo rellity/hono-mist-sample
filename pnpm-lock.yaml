@@ -15,8 +15,8 @@ importers:
         specifier: ^4.13.0
         version: 4.13.5
       mist:
-        specifier: file:./vendor/mist-0.1.0.tgz
-        version: file:vendor/mist-0.1.0.tgz(mongodb@7.6.0)
+        specifier: file:./vendor/mist
+        version: file:vendor/mist(mongodb@7.6.0)
       mongodb:
         specifier: ^7.6.0
         version: 7.6.0
@@ -25,11 +25,11 @@ importers:
         specifier: ^22.20.1
         version: 22.20.1
       mist-kit:
-        specifier: file:./vendor/mist-kit-0.1.0.tgz
-        version: file:vendor/mist-kit-0.1.0.tgz(mist@file:vendor/mist-0.1.0.tgz(mongodb@7.6.0))
+        specifier: file:./vendor/mist-kit
+        version: file:vendor/mist-kit
       tsx:
         specifier: ^4.19.0
-        version: 4.23.12
+        version: 4.23.13
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -384,17 +384,13 @@ packages:
   memory-pager@1.5.0:
     resolution: {integrity: sha512-ZS4Bp4r/Zoeq6+NLJpP+0Zzm0pR8whtGPf1XExKLJBAczGMnSi3It14OiNCStjQjM6NU1okjQGSxgEZN8eBYKg==}
 
-  mist-kit@file:vendor/mist-kit-0.1.0.tgz:
-    resolution: {integrity: sha512-gSN+kCHmRtQMVGh3kbtvAlQ0kpsUgKQWnQw7EJU1qKJUMusQ3XPvLs9Um6kdsErV4+/gXJIEpfdd4M9jB45b9A==, tarball: file:vendor/mist-kit-0.1.0.tgz}
-    version: 0.1.0
+  mist-kit@file:vendor/mist-kit:
+    resolution: {directory: vendor/mist-kit, type: directory}
     engines: {bun: '>=1.3', node: '>=22.12'}
     hasBin: true
-    peerDependencies:
-      mist: ^0.1.0
 
-  mist@file:vendor/mist-0.1.0.tgz:
-    resolution: {integrity: sha512-jJPUoOUDbXZhG8r80Roxsytj0GD3uSRRI79TVv+SJIU79awH9LATOCNkEDlqkdHxKQYJaZUXdIfzasmVNEdCsw==, tarball: file:vendor/mist-0.1.0.tgz}
-    version: 0.1.0
+  mist@file:vendor/mist:
+    resolution: {directory: vendor/mist, type: directory}
     engines: {bun: '>=1.3', node: '>=22.12'}
     peerDependencies:
       mongodb: '>=6.10 <8'
@@ -452,8 +448,8 @@ packages:
     resolution: {integrity: sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==}
     engines: {node: '>=18'}
 
-  tsx@4.23.12:
-    resolution: {integrity: sha512-FDf4L4sYzKtzWYhU/Xm0AQFdTjdIxNo9ElTf2mxXM6k8YMHXzYUe4yODVaXP4V9uMFbVg8c0qyBccK2OOxb45Q==}
+  tsx@4.23.13:
+    resolution: {integrity: sha512-BL5MGkRln6aDYhb0xbQlEAGw743BaZYWdbWtdJOBriYJboKgUUYCadFp2/FpBBZquBC/ezNBn7wMMPx7FDZUDw==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -473,8 +469,8 @@ packages:
     resolution: {integrity: sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==}
     engines: {node: '>=18'}
 
-  zod@4.5.2:
-    resolution: {integrity: sha512-XkYXCol10+ba/6F/cueWV+TezUeOqXW0hdeJt5CdXjTYeAgAQg5N03RQdJ80mhfFE72+pblvYMW4wy2Qp4Qbrg==}
+  zod@4.5.4:
+    resolution: {integrity: sha512-sC95tT5iHHH9gtpj6A81kh+NEaRAUFN+qlUPDUbRfOMvNf5QCBqsb3WgvnpVtK5Y+4UfA6KqufotuTvMGiTlsA==}
 
 snapshots:
 
@@ -702,17 +698,17 @@ snapshots:
 
   memory-pager@1.5.0: {}
 
-  mist-kit@file:vendor/mist-kit-0.1.0.tgz(mist@file:vendor/mist-0.1.0.tgz(mongodb@7.6.0)):
+  mist-kit@file:vendor/mist-kit:
     dependencies:
       '@clack/prompts': 1.7.0
       '@drizzle-team/brocli': 0.12.0
       '@hono/node-server': 1.19.17(hono@4.13.5)
       hono: 4.13.5
       jiti: 2.7.0
-      mist: file:vendor/mist-0.1.0.tgz(mongodb@7.6.0)
+      mist: file:vendor/mist(mongodb@7.6.0)
       mongodb: 7.6.0
       tinyglobby: 0.2.17
-      zod: 4.5.2
+      zod: 4.5.4
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@mongodb-js/zstd'
@@ -722,7 +718,7 @@ snapshots:
       - snappy
       - socks
 
-  mist@file:vendor/mist-0.1.0.tgz(mongodb@7.6.0):
+  mist@file:vendor/mist(mongodb@7.6.0):
     dependencies:
       mongodb: 7.6.0
 
@@ -756,7 +752,7 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  tsx@4.23.12:
+  tsx@4.23.13:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
@@ -794,4 +790,4 @@ snapshots:
       tr46: 5.1.1
       webidl-conversions: 7.0.0
 
-  zod@4.5.2: {}
+  zod@4.5.4: {}

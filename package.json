@@ -20,12 +20,12 @@
   "dependencies": {
     "@hono/node-server": "^1.14.0",
     "hono": "^4.13.0",
-    "mist": "file:./vendor/mist-0.1.0.tgz",
+    "mist": "file:./vendor/mist",
     "mongodb": "^7.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.1",
-    "mist-kit": "file:./vendor/mist-kit-0.1.0.tgz",
+    "mist-kit": "file:./vendor/mist-kit",
     "tsx": "^4.19.0",
     "typescript": "^7.0.2"
   }
